@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宏观讲义刷题页</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --text: #17202d;
+      --muted: #607081;
+      --line: #d6dfea;
+      --blue: #1e6da1;
+      --green: #25855d;
+      --red: #b4455e;
+      --gold: #c98e19;
+      --shadow: 0 10px 28px rgba(23, 32, 45, 0.08);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #eff4fa 0%, var(--bg) 100%);
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 40px;
+    }
+    .hero, .panel, .question-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero, .panel { padding: 20px; }
+    .hero {
+      display: grid;
+      gap: 12px;
+    }
+    .hero h1, .hero p, .panel p {
+      margin: 0;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.1;
+    }
+    .hero p, .panel p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      background: #f8fbff;
+      color: var(--muted);
+    }
+    .layout {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .sidebar, .main { display: grid; gap: 16px; }
+    .toolbar { display: grid; gap: 12px; }
+    .toolbar button, .action-btn, .choice-btn {
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.15s ease;
+    }
+    .action-btn {
+      background: var(--blue);
+      color: #fff;
+      padding: 12px 14px;
+    }
+    .action-btn.secondary {
+      background: #f8fbff;
+      color: var(--text);
+    }
+    select, input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .stat-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #fbfdff;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+    .stat-box span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .question-list { display: grid; gap: 14px; }
+    .question-card {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+    .question-head {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #fff;
+      background: var(--blue);
+    }
+    .question-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .choices, .answer-box { display: grid; gap: 10px; }
+    .choice-btn {
+      padding: 12px 14px;
+      background: #fbfdff;
+      color: var(--text);
+      text-align: left;
+    }
+    .choice-btn.selected {
+      border-color: var(--blue);
+      background: #edf6ff;
+    }
+    .choice-btn.correct {
+      border-color: var(--green);
+      background: #eefbf5;
+    }
+    .choice-btn.wrong {
+      border-color: var(--red);
+      background: #fff2f5;
+    }
+    .feedback {
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.8;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok {
+      background: #eefbf5;
+      border: 1px solid #c9ebd9;
+    }
+    .feedback.bad {
+      background: #fff2f5;
+      border: 1px solid #edc6d1;
+    }
+    .feedback-block + .feedback-block {
+      margin-top: 8px;
+    }
+    .feedback-label {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary { display: none; gap: 12px; }
+    .summary.show { display: grid; }
+    .summary ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+    .link-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .link {
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .inline-note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .empty {
+      padding: 30px 16px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      background: #fbfdff;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section id="hero" class="hero"></section>
+    <div class="layout">
+      <aside class="sidebar">
+        <section class="panel toolbar">
+          <label>
+            <div style="margin-bottom:8px;font-size:14px;">按知识点筛选</div>
+            <select id="pointFilter"></select>
+          </label>
+          <button id="restartBtn" class="action-btn">重新开始本轮练习</button>
+          <button id="wrongOnlyBtn" class="action-btn secondary">只看已记录错题</button>
+        </section>
+        <section class="panel">
+          <h2 style="margin:0 0 12px;font-size:18px;">做题统计</h2>
+          <div class="stat-grid">
+            <div class="stat-box"><strong id="doneCount">0</strong><span>已作答</span></div>
+            <div class="stat-box"><strong id="correctCount">0</strong><span>答对</span></div>
+            <div class="stat-box"><strong id="wrongCount">0</strong><span>答错</span></div>
+            <div class="stat-box"><strong id="accuracyText">0%</strong><span>正确率</span></div>
+          </div>
+        </section>
+        <section class="panel summary" id="summaryBox">
+          <h2 style="margin:0;font-size:18px;">复盘提示</h2>
+          <ul id="summaryList"></ul>
+        </section>
+        <section class="panel">
+          <p>你可以先看讲义复习页，再回来做这一讲的题。</p>
+          <div id="linkList" class="link-list"></div>
+          <p class="inline-note">这一讲已记录 <strong id="lectureWrongCountText">0</strong> 道错题；全部讲次共 <strong id="totalWrongCountText">0</strong> 道。</p>
+        </section>
+      </aside>
+      <main class="main">
+        <section id="questionList" class="question-list"></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="./macro_review_topics.js"></script>
+  <script src="./macro_review_questions.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const topicId = params.get("topic") || "l1";
+    const topics = window.macroReviewTopics || {};
+    const banks = window.macroReviewQuestionBank || {};
+    const topic = topics[topicId];
+    const questionBank = banks[topicId] || [];
+    const WRONG_BOOK_KEY = "macroReviewWrongBook";
+    const state = {};
+    let showWrongOnly = false;
+    let wrongBook = loadWrongBook();
+    const hero = document.getElementById("hero");
+    const pointFilter = document.getElementById("pointFilter");
+    const questionList = document.getElementById("questionList");
+    const doneCount = document.getElementById("doneCount");
+    const correctCount = document.getElementById("correctCount");
+    const wrongCount = document.getElementById("wrongCount");
+    const accuracyText = document.getElementById("accuracyText");
+    const summaryBox = document.getElementById("summaryBox");
+    const summaryList = document.getElementById("summaryList");
+    const lectureWrongCountText = document.getElementById("lectureWrongCountText");
+    const totalWrongCountText = document.getElementById("totalWrongCountText");
+    const linkList = document.getElementById("linkList");
+
+    function escapeHtml(text) {
+      return String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    }
+
+    function loadWrongBook() {
+      try {
+        return JSON.parse(localStorage.getItem(WRONG_BOOK_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveWrongBook() {
+      localStorage.setItem(WRONG_BOOK_KEY, JSON.stringify(wrongBook));
+      refreshWrongCounts();
+    }
+
+    function questionKey(q) {
+      return `${topicId}:${q.id}`;
+    }
+
+    function getLectureWrongCount() {
+      return questionBank.filter(q => wrongBook[questionKey(q)]).length;
+    }
+
+    function getTotalWrongCount() {
+      return Object.keys(wrongBook).length;
+    }
+
+    function refreshWrongCounts() {
+      lectureWrongCountText.textContent = getLectureWrongCount();
+      totalWrongCountText.textContent = getTotalWrongCount();
+    }
+
+    function populatePointFilter() {
+      const points = ["全部", ...new Set(questionBank.map(q => q.point).filter(Boolean))];
+      pointFilter.innerHTML = points.map(point => `<option value="${escapeHtml(point)}">${escapeHtml(point === "全部" ? "全部" : point)}</option>`).join("");
+    }
+
+    function formatCorrectAnswer(q) {
+      if (q.type === "single" || q.type === "judge") {
+        return `${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}`;
+      }
+      if (q.type === "fill") {
+        return q.blanks.join(" / ");
+      }
+      return "";
+    }
+
+    function formatUserAnswer(q, record) {
+      if (q.type === "single" || q.type === "judge") {
+        if (record.selected === undefined) return "未作答";
+        return `${String.fromCharCode(65 + record.selected)}. ${q.options[record.selected]}`;
+      }
+      if (q.type === "fill") {
+        return (record.inputs || []).join(" / ") || "未作答";
+      }
+      return "未作答";
+    }
+
+    function buildFeedback(q, record) {
+      if (record.result === undefined) return "";
+      return `
+        <div class="feedback-block"><span class="feedback-label">正确答案：</span>${escapeHtml(formatCorrectAnswer(q))}</div>
+        <div class="feedback-block"><span class="feedback-label">解析：</span>${escapeHtml(q.explanation)}</div>
+        <div class="feedback-block"><span class="feedback-label">经济直觉：</span>${escapeHtml(q.intuition || "这题暂无额外直觉说明。")}</div>
+      `;
+    }
+
+    function updateWrongBookEntry(q, record) {
+      if (record.result !== false) return;
+      const key = questionKey(q);
+      const previous = wrongBook[key] || { wrongCount: 0 };
+      wrongBook[key] = {
+        key,
+        topicId,
+        topicTitle: topic.title,
+        questionId: q.id,
+        point: q.point || "",
+        question: q.question,
+        wrongCount: previous.wrongCount + 1,
+        lastWrongAt: new Date().toISOString(),
+        lastWrongAtText: new Date().toLocaleString("zh-CN"),
+        lastUserAnswer: formatUserAnswer(q, record)
+      };
+      saveWrongBook();
+    }
+
+    function getVisibleQuestions() {
+      return questionBank.filter(q => {
+        const pointOk = pointFilter.value === "全部" || q.point === pointFilter.value;
+        const wrongOnlyOk = !showWrongOnly || wrongBook[questionKey(q)];
+        return pointOk && wrongOnlyOk;
+      });
+    }
+
+    function renderQuestions() {
+      const visible = getVisibleQuestions();
+      questionList.innerHTML = "";
+      if (!visible.length) {
+        questionList.innerHTML = `<section class="panel"><p>当前没有可显示的题。你可以切回“全部”，或者先做题再看已记录错题。</p></section>`;
+        return;
+      }
+
+      visible.forEach((q, index) => {
+        const record = state[q.id] || {};
+        const card = document.createElement("section");
+        card.className = "question-card";
+        card.innerHTML = `
+          <div class="question-head">
+            <span class="badge">${escapeHtml(q.point || topic.tag || "题目")}</span>
+            <span style="font-size:13px;color:var(--muted);">第 ${index + 1} 题</span>
+          </div>
+          <h2 class="question-title">${escapeHtml(q.question)}</h2>
+          <div class="question-body"></div>
+          <div class="feedback ${record.result === true ? "ok show" : record.result === false ? "bad show" : ""}">
+            <strong>${record.result === false ? "回答不对。" : record.result === true ? "回答正确。" : ""}</strong>
+            <div style="margin-top:6px;">${buildFeedback(q, record)}</div>
+          </div>
+        `;
+
+        const body = card.querySelector(".question-body");
+        if (q.type === "single" || q.type === "judge") {
+          const wrap = document.createElement("div");
+          wrap.className = "choices";
+          q.options.forEach((option, optionIndex) => {
+            const btn = document.createElement("button");
+            btn.className = "choice-btn";
+            if (record.selected === optionIndex) btn.classList.add("selected");
+            if (record.result !== undefined && optionIndex === q.answer) btn.classList.add("correct");
+            if (record.result === false && record.selected === optionIndex && optionIndex !== q.answer) btn.classList.add("wrong");
+            btn.textContent = `${String.fromCharCode(65 + optionIndex)}. ${option}`;
+            btn.addEventListener("click", () => {
+              const nextRecord = { selected: optionIndex, result: optionIndex === q.answer };
+              state[q.id] = nextRecord;
+              updateWrongBookEntry(q, nextRecord);
+              updateStats();
+              renderQuestions();
+            });
+            wrap.appendChild(btn);
+          });
+          body.appendChild(wrap);
+        }
+
+        if (q.type === "fill") {
+          const answerBox = document.createElement("div");
+          answerBox.className = "answer-box";
+          answerBox.innerHTML = `
+            ${q.blanks.map((_, i) => `<input type="text" placeholder="第 ${i + 1} 空" value="${escapeHtml(record.inputs?.[i] || "")}" />`).join("")}
+            <div class="hint">填空支持常见写法，比如箭头可填 ↑、↓，字母可填 k、h。</div>
+            <button class="action-btn">提交这一题</button>
+          `;
+          answerBox.querySelector("button").addEventListener("click", () => {
+            const inputs = [...answerBox.querySelectorAll("input")].map(input => input.value.trim());
+            const normalized = inputs.map(v => v.replaceAll(" ", "").toLowerCase());
+            const target = q.blanks.map(v => v.replaceAll(" ", "").toLowerCase());
+            const ok = normalized.length === target.length && normalized.every((v, i) => v === target[i]);
+            const nextRecord = { inputs, result: ok };
+            state[q.id] = nextRecord;
+            updateWrongBookEntry(q, nextRecord);
+            updateStats();
+            renderQuestions();
+          });
+          body.appendChild(answerBox);
+        }
+
+        questionList.appendChild(card);
+      });
+    }
+
+    function updateStats() {
+      const records = Object.values(state).filter(item => item.result !== undefined);
+      const done = records.length;
+      const correct = records.filter(item => item.result === true).length;
+      const wrong = records.filter(item => item.result === false).length;
+      const accuracy = done ? Math.round((correct / done) * 100) : 0;
+      doneCount.textContent = done;
+      correctCount.textContent = correct;
+      wrongCount.textContent = wrong;
+      accuracyText.textContent = `${accuracy}%`;
+
+      const wrongPoints = new Map();
+      questionBank.forEach(q => {
+        if (state[q.id]?.result === false) {
+          wrongPoints.set(q.point || "其他", (wrongPoints.get(q.point || "其他") || 0) + 1);
+        }
+      });
+
+      const tips = [];
+      if (wrongPoints.size) {
+        const topPoints = [...wrongPoints.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2);
+        tips.push(`这轮错题主要集中在：${topPoints.map(item => `${item[0]}（${item[1]}题）`).join("、")}。`);
+      }
+      (topic.confusions || []).slice(0, wrong ? 2 : 1).forEach(line => tips.push(`易混点：${line}`));
+      (topic.reviewTips || []).slice(0, wrong ? 2 : 1).forEach(line => tips.push(`复习提醒：${line}`));
+
+      if (tips.length) {
+        summaryBox.classList.add("show");
+        summaryList.innerHTML = tips.map(line => `<li>${escapeHtml(line)}</li>`).join("");
+      } else {
+        summaryBox.classList.remove("show");
+        summaryList.innerHTML = "";
+      }
+    }
+
+    function renderHero() {
+      document.title = `${topic.title} - 刷题页`;
+      hero.innerHTML = `
+        <h1>${escapeHtml(topic.title)} 刷题页</h1>
+        <p>${escapeHtml(topic.summary)}</p>
+        <div class="meta">
+          <span class="pill">${escapeHtml(topic.tag)}</span>
+          <span class="pill">当前题库：${questionBank.length} 题</span>
+          <span class="pill">错题统一收进总错题本</span>
+        </div>
+      `;
+    }
+
+    function renderLinks() {
+      const links = [
+        { label: "返回导航首页", href: "./index.html" },
+        { label: "打开本讲复习页", href: `./macro_review_topic.html?topic=${topicId}` },
+        { label: "打开总错题本", href: "./macro_review_wrongbook.html" }
+      ];
+      if (topicId === "l7") {
+        links.splice(2, 0, { label: "打开 L7 知识卡片", href: "./macro_l7_cards.html" });
+      }
+      linkList.innerHTML = links.map(link => `<a class="link" href="${link.href}">${escapeHtml(link.label)}</a>`).join("");
+    }
+
+    function renderEmpty(message) {
+      document.querySelector(".page").innerHTML = `<section class="empty">${message}</section>`;
+    }
+
+    if (!topic) {
+      renderEmpty(`没有找到对应讲次。<br /><a class="link" href="./index.html">返回导航首页</a>`);
+    } else if (!questionBank.length) {
+      renderEmpty(`这一讲暂时还没有题库。<br /><a class="link" href="./macro_review_topic.html?topic=${topicId}">回到本讲复习页</a>`);
+    } else {
+      renderHero();
+      renderLinks();
+      populatePointFilter();
+      refreshWrongCounts();
+      updateStats();
+      renderQuestions();
+
+      document.getElementById("restartBtn").addEventListener("click", () => {
+        Object.keys(state).forEach(key => delete state[key]);
+        showWrongOnly = false;
+        document.getElementById("wrongOnlyBtn").textContent = "只看已记录错题";
+        updateStats();
+        renderQuestions();
+      });
+
+      document.getElementById("wrongOnlyBtn").addEventListener("click", () => {
+        showWrongOnly = !showWrongOnly;
+        document.getElementById("wrongOnlyBtn").textContent = showWrongOnly ? "显示全部题" : "只看已记录错题";
+        renderQuestions();
+      });
+
+      pointFilter.addEventListener("change", renderQuestions);
+    }
+  </script>
+</body>
+</html>

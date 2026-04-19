@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宏观总错题本</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --text: #17202d;
+      --muted: #607081;
+      --line: #d6dfea;
+      --blue: #1e6da1;
+      --green: #25855d;
+      --red: #b4455e;
+      --gold: #c98e19;
+      --shadow: 0 10px 28px rgba(23, 32, 45, 0.08);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #eff4fa 0%, var(--bg) 100%);
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 40px;
+    }
+    .hero, .panel, .item {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero, .panel, .item { padding: 20px; }
+    .hero {
+      display: grid;
+      gap: 12px;
+    }
+    .hero h1, .hero p, .panel p, .item h2 {
+      margin: 0;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.1;
+    }
+    .hero p, .panel p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      background: #f8fbff;
+      color: var(--muted);
+    }
+    .layout {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .sidebar, .main { display: grid; gap: 16px; }
+    .toolbar {
+      display: grid;
+      gap: 12px;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+    }
+    .btn {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 11px 14px;
+      background: var(--blue);
+      color: #fff;
+      text-decoration: none;
+      display: inline-block;
+      width: fit-content;
+    }
+    .btn.secondary {
+      background: #f8fbff;
+      color: var(--text);
+    }
+    .count {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .link-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .link {
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .list {
+      display: grid;
+      gap: 14px;
+    }
+    .item {
+      display: grid;
+      gap: 12px;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #fff;
+      background: var(--blue);
+    }
+    .meta-text {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .block {
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .block.user {
+      background: #fff2f5;
+      border: 1px solid #edc6d1;
+    }
+    .block.answer {
+      background: #eefbf5;
+      border: 1px solid #c9ebd9;
+    }
+    .block.intuition {
+      background: #f3f9ff;
+      border: 1px solid #d9e9f6;
+    }
+    .block strong {
+      display: inline-block;
+      margin-right: 6px;
+    }
+    .item-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .empty {
+      padding: 30px 16px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      background: #fbfdff;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <h1>宏观总错题本</h1>
+      <p>这里会把 L1-L7 所有做错过的题放在一起。错题记录保存在当前浏览器里，所以换设备后会是另一份记录。</p>
+      <div class="meta">
+        <span class="pill">所有讲次共用一个错题本</span>
+        <span class="pill">可按讲次筛选</span>
+        <span class="pill">支持单题移除或全部清空</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <section class="panel toolbar">
+          <label>
+            <div style="margin-bottom:8px;font-size:14px;">按讲次筛选</div>
+            <select id="topicFilter"></select>
+          </label>
+          <label>
+            <div style="margin-bottom:8px;font-size:14px;">搜索题目</div>
+            <input id="searchInput" type="text" placeholder="输入关键词，例如：GDP / 失业 / 挤出效应" />
+          </label>
+          <button id="clearBtn" class="btn secondary">清空当前浏览器全部错题</button>
+        </section>
+
+        <section class="panel">
+          <h2 style="margin:0 0 12px;font-size:18px;">错题数量</h2>
+          <span class="count" id="wrongCountText">0</span>
+          <p>这个数量只统计当前浏览器里保存的错题。</p>
+        </section>
+
+        <section class="panel">
+          <p>你可以回到导航页继续按讲次复习，也可以直接回到对应讲次的题库重做。</p>
+          <div class="link-list">
+            <a class="link" href="./index.html">返回导航首页</a>
+            <a class="link" href="./macro_l7_cards.html">打开 L7 知识卡片</a>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section id="wrongList" class="list"></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="./macro_review_topics.js"></script>
+  <script src="./macro_review_questions.js"></script>
+  <script>
+    const WRONG_BOOK_KEY = "macroReviewWrongBook";
+    const topics = window.macroReviewTopics || {};
+    const banks = window.macroReviewQuestionBank || {};
+    const topicFilter = document.getElementById("topicFilter");
+    const searchInput = document.getElementById("searchInput");
+    const wrongList = document.getElementById("wrongList");
+    const wrongCountText = document.getElementById("wrongCountText");
+    const questionMap = {};
+
+    Object.entries(banks).forEach(([topicId, list]) => {
+      (list || []).forEach(question => {
+        questionMap[`${topicId}:${question.id}`] = question;
+      });
+    });
+
+    function escapeHtml(text) {
+      return String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    }
+
+    function loadWrongBook() {
+      try {
+        return JSON.parse(localStorage.getItem(WRONG_BOOK_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveWrongBook(data) {
+      localStorage.setItem(WRONG_BOOK_KEY, JSON.stringify(data));
+    }
+
+    function populateTopicFilter() {
+      const options = [{ value: "全部", label: "全部" }];
+      Object.entries(topics).forEach(([id, topic]) => {
+        options.push({ value: id, label: topic.title });
+      });
+      topicFilter.innerHTML = options.map(option => `<option value="${escapeHtml(option.value)}">${escapeHtml(option.label)}</option>`).join("");
+    }
+
+    function getCorrectAnswer(question) {
+      if (!question) return "题库里已找不到这道题。";
+      if (question.type === "single" || question.type === "judge") {
+        return `${String.fromCharCode(65 + question.answer)}. ${question.options[question.answer]}`;
+      }
+      if (question.type === "fill") {
+        return question.blanks.join(" / ");
+      }
+      return "";
+    }
+
+    function getVisibleItems() {
+      const wrongBook = loadWrongBook();
+      const keyword = searchInput.value.trim().toLowerCase();
+      return Object.values(wrongBook)
+        .filter(record => topicFilter.value === "全部" || record.topicId === topicFilter.value)
+        .map(record => {
+          const question = questionMap[record.key];
+          return { record, question };
+        })
+        .filter(({ record, question }) => {
+          const searchBase = [
+            record.question || question?.question || "",
+            question?.explanation || "",
+            question?.intuition || "",
+            record.topicTitle || topics[record.topicId]?.title || "",
+            record.point || question?.point || ""
+          ].join(" ").toLowerCase();
+          return !keyword || searchBase.includes(keyword);
+        })
+        .sort((a, b) => (b.record.lastWrongAt || "").localeCompare(a.record.lastWrongAt || ""));
+    }
+
+    function render() {
+      const wrongBook = loadWrongBook();
+      const items = getVisibleItems();
+      wrongCountText.textContent = Object.keys(wrongBook).length;
+      wrongList.innerHTML = "";
+
+      if (!items.length) {
+        wrongList.innerHTML = `<section class="empty">当前没有符合条件的错题。先去做题，答错的题会自动出现在这里。</section>`;
+        return;
+      }
+
+      items.forEach(({ record, question }) => {
+        const topicTitle = topics[record.topicId]?.title || record.topicTitle || record.topicId;
+        const pointText = question?.point || record.point || "未分类";
+        const item = document.createElement("article");
+        item.className = "item";
+        item.innerHTML = `
+          <div class="head">
+            <span class="badge">${escapeHtml(topicTitle)}</span>
+            <span class="meta-text">${escapeHtml(pointText)}</span>
+            <span class="meta-text">累计错了 ${record.wrongCount} 次</span>
+            <span class="meta-text">最近一次：${escapeHtml(record.lastWrongAtText || record.lastWrongAt || "未知时间")}</span>
+          </div>
+          <h2 style="font-size:18px;line-height:1.7;">${escapeHtml(question?.question || record.question || "这道题的题干已丢失")}</h2>
+          <div class="block user"><strong>你上次的答案：</strong>${escapeHtml(record.lastUserAnswer || "未记录")}</div>
+          <div class="block answer"><strong>正确答案：</strong>${escapeHtml(getCorrectAnswer(question))}<br /><strong>解析：</strong>${escapeHtml(question?.explanation || "当前题库里没有这道题的解析。")}</div>
+          <div class="block intuition"><strong>经济直觉：</strong>${escapeHtml(question?.intuition || "这题暂无额外直觉说明。")}</div>
+          <div class="item-actions">
+            <a class="btn" href="./macro_review_quiz.html?topic=${encodeURIComponent(record.topicId)}">回到这讲题库再做</a>
+            <button class="btn secondary" data-remove="${escapeHtml(record.key)}">从错题本移除</button>
+          </div>
+        `;
+        wrongList.appendChild(item);
+      });
+
+      wrongList.querySelectorAll("[data-remove]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const wrongBook = loadWrongBook();
+          delete wrongBook[btn.dataset.remove];
+          saveWrongBook(wrongBook);
+          render();
+        });
+      });
+    }
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      localStorage.removeItem(WRONG_BOOK_KEY);
+      render();
+    });
+
+    populateTopicFilter();
+    topicFilter.addEventListener("change", render);
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>

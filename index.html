@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宏观经济学复习导航</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --text: #17202d;
+      --muted: #607081;
+      --line: #d6dfea;
+      --blue: #1e6da1;
+      --green: #25855d;
+      --gold: #c98e19;
+      --shadow: 0 10px 28px rgba(23, 32, 45, 0.08);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: linear-gradient(180deg, #edf4fb 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 42px;
+      display: grid;
+      gap: 18px;
+    }
+    .hero, .panel, .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 26px;
+      display: grid;
+      gap: 14px;
+    }
+    .hero h1, .hero p, .panel h2, .panel p, .card h3, .card p {
+      margin: 0;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.08;
+    }
+    .hero p, .panel p, .card p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f8fbff;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .sidebar, .main {
+      display: grid;
+      gap: 16px;
+    }
+    .panel {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .search {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+    }
+    .section {
+      display: grid;
+      gap: 12px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+    .tag {
+      width: fit-content;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 10px;
+    }
+    .tag-blue { background: var(--blue); }
+    .tag-green { background: var(--green); }
+    .tag-gold { background: var(--gold); }
+    .card h3 {
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .btn {
+      display: inline-block;
+      width: fit-content;
+      text-decoration: none;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      color: #fff;
+      background: var(--blue);
+      font-size: 14px;
+    }
+    .btn.secondary {
+      background: var(--green);
+    }
+    .empty {
+      padding: 28px 14px;
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      background: #fbfdff;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>宏观经济学复习导航</h1>
+      <p>这个首页现在是你的复习导航站。你可以先按讲次看 L1-L6 的核心整理，再进入 L7 的知识卡片、刷题页和错题本，整个复习会更顺。</p>
+      <div class="meta">
+        <span class="pill">内容依据：你上传的宏观 L1-L7 材料</span>
+        <span class="pill">当前已整理：L1-L7 讲义导航 + 分讲题库 + 总错题本</span>
+        <span class="pill">适合手机和电脑一起用</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>推荐顺序</h2>
+          <ul>
+            <li>先看 L1-L2，把指标、失业、通胀这些基础概念理顺。</li>
+            <li>再看 L3-L4，把收入支出模型和乘数机制连起来。</li>
+            <li>再看 L5-L6，把核算陷阱和 IS-LM 的逻辑接上。</li>
+            <li>最后用 L7 的知识卡片、分讲题库和总错题本做集中复盘。</li>
+          </ul>
+        </section>
+        <section class="panel">
+          <h2>快速搜索</h2>
+          <input id="searchInput" class="search" type="text" placeholder="输入关键词，例如：GDP / 乘数 / IS-LM / 失业" />
+        </section>
+      </aside>
+
+      <section class="main">
+        <section class="section">
+          <div class="section-head">
+            <h2>讲义导航</h2>
+            <p style="margin:0;color:var(--muted);font-size:14px;">L1-L7 现在都能直接点开复习和刷题</p>
+          </div>
+          <div id="lectureCards" class="cards"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>复习工具</h2>
+            <p style="margin:0;color:var(--muted);font-size:14px;">总错题本和 L7 卡片放在这里</p>
+          </div>
+          <div id="toolCards" class="cards">
+            <article class="card" data-search="总错题本 L1 L2 L3 L4 L5 L6 L7 错题 复盘">
+              <span class="tag tag-gold">统一错题</span>
+              <h3>总错题本</h3>
+              <p>把 L1-L7 做错过的题集中放在一起，支持按讲次筛选和逐题移除。</p>
+              <div class="btn-row">
+                <a class="btn" href="./macro_review_wrongbook.html">打开总错题本</a>
+              </div>
+            </article>
+            <article class="card" data-search="L7 知识卡片 IS LM IS-LM 经济直觉">
+              <span class="tag tag-blue">知识复习</span>
+              <h3>L7 知识可视化卡片</h3>
+              <p>适合快速看 IS、LM、共同均衡、政策效果和易错点，还带经济直觉。</p>
+              <div class="btn-row">
+                <a class="btn secondary" href="./macro_l7_cards.html">打开知识卡片</a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script src="./macro_review_topics.js"></script>
+  <script src="./macro_review_questions.js"></script>
+  <script>
+    const topics = window.macroReviewTopics || {};
+    const banks = window.macroReviewQuestionBank || {};
+    const lectureCards = document.getElementById("lectureCards");
+    const searchInput = document.getElementById("searchInput");
+
+    function escapeHtml(text) {
+      return String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    }
+
+    function lectureCard(topic) {
+      const questionCount = (banks[topic.id] || []).length;
+      const extraBtn = topic.id === "l7"
+        ? `<a class="btn secondary" href="./macro_l7_cards.html">L7 卡片</a>`
+        : "";
+      const searchText = [topic.title, topic.summary, topic.tag, ...(topic.overview || []), ...(topic.confusions || [])].join(" ");
+      return `
+        <article class="card" data-search="${escapeHtml(searchText)}">
+          <span class="tag tag-blue">${escapeHtml(topic.tag)}</span>
+          <h3>${escapeHtml(topic.title)}</h3>
+          <p>${escapeHtml(topic.summary)}</p>
+          <p style="font-size:13px;">${escapeHtml(topic.source)} | 配套题库 ${questionCount} 题</p>
+          <div class="btn-row">
+            <a class="btn" href="./macro_review_topic.html?topic=${topic.id}">打开复习页</a>
+            <a class="btn secondary" href="./macro_review_quiz.html?topic=${topic.id}">打开题库</a>
+            ${extraBtn}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderLectures() {
+      const lectureOrder = ["l1", "l2", "l3", "l4", "l5", "l6", "l7"];
+      lectureCards.innerHTML = lectureOrder.map(id => lectureCard(topics[id])).join("");
+    }
+
+    function filterCards() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll("[data-search]").forEach(card => {
+        const hit = !keyword || card.dataset.search.toLowerCase().includes(keyword);
+        card.style.display = hit ? "grid" : "none";
+      });
+      const visibleLecture = [...lectureCards.children].some(el => el.style.display !== "none");
+      if (!visibleLecture && !lectureCards.querySelector(".empty")) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "没有找到匹配的讲义页，换个关键词试试。";
+        lectureCards.appendChild(empty);
+      }
+      const stale = lectureCards.querySelector(".empty");
+      if (visibleLecture && stale) stale.remove();
+    }
+
+    renderLectures();
+    searchInput.addEventListener("input", filterCards);
+  </script>
+</body>
+</html>
